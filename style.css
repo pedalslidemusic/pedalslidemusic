@@ -31,14 +31,7 @@
     font-style: normal;
     font-display: swap;
 
-h1, h2, .company-name, .repertoire-list strong {
-  font-family: 'DotMatrix', monospace;
-  font-weight: 700; /* Uses DOTMBold.TTF */
-}
 
-p, {
-  font-family: 'Offbit' , monospace;
-  font-weight: 400;
 
 /* ==========================================================================
    2. RESET & BASE LAYOUT
@@ -64,6 +57,15 @@ body {
   padding: 0 1.5rem;
 }
 
+h1, h2, .company-name, .repertoire-list strong {
+  font-family: 'DotMatrix', monospace;
+  font-weight: 700; /* Uses DOTMBold.TTF */
+}
+
+p, {
+  font-family: 'Offbit' , monospace;
+  font-weight: 400;
+  
 /* ==========================================================================
    3. HEADER & NAVIGATION TABS
    ========================================================================== */
