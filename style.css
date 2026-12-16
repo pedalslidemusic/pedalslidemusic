@@ -136,7 +136,12 @@ main {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: clamp(1.5rem, 4vw, 3.5rem);
-  align-items: start;
+  align-items: stretch; /* Stretches both columns to match the tallest one */
+}
+
+.col-item {
+  display: flex;
+  flex-direction: column;
 }
 
 .col-item h2 {
@@ -149,19 +154,25 @@ main {
 .col-item p {
   margin: 0;
   line-height: 1.65;
-  max-width: 65ch; /* Keeps line length comfortable to read */
+  max-width: 65ch;
 }
 
 /* Repertoire list */
 .repertoire-list {
+  flex: 1; /* Fills the full height of its column */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Distributes rows evenly from top to bottom */
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid currentColor;
-  border-color: color-mix(in srgb, currentColor 20%, transparent);
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 }
 
 .repertoire-list li {
+  flex: 1; /* Makes each row expand equally so borders span the full height */
+  display: flex;
+  align-items: center; /* Vertically centers text inside each stretched row */
   padding: 0.85rem 0;
   border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
   line-height: 1.4;
@@ -175,7 +186,6 @@ main {
 .repertoire-list em {
   font-style: italic;
 }
-
 /* ==========================================================================
    5. RESPONSIVE ADJUSTMENTS
    ========================================================================== */
