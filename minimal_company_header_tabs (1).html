@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- CUSTOMIZE: Company Name in Browser Tab -->
+  <title>Company Name</title>
+
+  <!-- Google Fonts: Inter for crisp, minimal typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. MINIMAL DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --bg-color: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #6b7280;
+      --accent-color: #111827;
+      --border-color: #e5e7eb;
+      --hover-bg: #f3f4f6;
+      --max-width: 960px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ==========================================================================
+       3. HEADER & THREE NAVIGATION TABS
+       ========================================================================== */
+    header {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 1rem;
+    }
+
+    /* Company Name on the Left */
+    .company-name {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    /* Three Tabs on the Right */
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background-color: var(--hover-bg);
+    }
+
+    /* Active Tab State */
+    .tab-btn[aria-selected="true"] {
+      color: var(--text-primary);
+      background-color: var(--hover-bg);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       4. TAB CONTENT PANELS
+       ========================================================================== */
+    main {
+      padding: 4rem 0;
+    }
+
+    .tab-panel {
+      display: none;
+      max-width: 620px;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .tab-panel h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .tab-panel p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive adjustments for very small screens */
+    @media (max-width: 480px) {
+      .header-inner {
+        height: auto;
+        padding: 1rem 0;
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        padding: 0.45rem 0.7rem;
+        font-size: 0.875rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="container header-inner">
+      <!-- Left: Company Name -->
+      <a href="#home" class="company-name" data-tab-target="home">Company Name</a>
+
+      <!-- Right: Three Navigation Tabs -->
+      <nav class="tabs" role="tablist" aria-label="Main Navigation">
+        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-home" data-tab="home">
+          Home
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-about" data-tab="about">
+          About
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-contact" data-tab="contact">
+          Contact
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== TAB CONTENT ==================== -->
+  <main class="container">
+    <!-- Tab 1 Content -->
+    <section id="panel-home" class="tab-panel active" role="tabpanel">
+      <h1>Welcome to Company Name</h1>
+      <p>
+        This is a clean, minimal home view. Replace this placeholder text with a brief introduction to what your company does.
+      </p>
+    </section>
+
+    <!-- Tab 2 Content -->
+    <section id="panel-about" class="tab-panel" role="tabpanel" hidden>
+      <h1>About</h1>
+      <p>
+        Share a short overview of your company, mission, or background here.
+      </p>
+    </section>
+
+    <!-- Tab 3 Content -->
+    <section id="panel-contact" class="tab-panel" role="tabpanel" hidden>
+      <h1>Contact</h1>
+      <p>
+        Reach out anytime at <a href="mailto:hello@company.com" style="color: inherit; text-decoration: underline;">hello@company.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <!-- ==================== INTERACTIVE TAB SWITCHING ==================== -->
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      const brandLink = document.querySelector('.company-name');
+
+      function activateTab(tabName) {
+        // Update button states
+        tabButtons.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-tab') === tabName;
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        });
+
+        // Show matching content panel
+        tabPanels.forEach((panel) => {
+          const isMatch = panel.id === `panel-${tabName}`;
+          panel.classList.toggle('active', isMatch);
+          panel.hidden = !isMatch;
+        });
+      }
+
+      // Attach click listeners to each tab button
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activateTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      // Clicking the company name returns to the first tab
+      if (brandLink) {
+        brandLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          activateTab('home');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
