@@ -3,29 +3,405 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- CUSTOMIZE: Company Name in Browser Tab -->
   <title>PedalSlide</title>
 
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Inter for crisp, minimal typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ==========================================================================
+       1. MINIMAL DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --bg-color: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #6b7280;
+      --accent-color: #111827;
+      --border-color: #e5e7eb;
+      --hover-bg: #f3f4f6;
+      --max-width: 960px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      background-color: var(--bg-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    /* Company Name on the Left (Seamless Left-to-Right Marquee) */
+    .company-name {
+      display: inline-flex;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+      margin-right: 0.75rem;
+      overflow: hidden;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+      cursor: pointer;
+      padding: 0.35rem 0;
+      border-radius: 8px;
+      mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .company-name:hover {
+      background-color: var(--hover-bg);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: scrollLeftToRight 14s linear infinite;
+    }
+
+    .marquee-item {
+      padding-right: 2.25rem;
+      white-space: nowrap;
+    }
+
+    @keyframes scrollLeftToRight {
+      0% {
+        transform: translateX(-50%);
+      }
+      100% {
+        transform: translateX(0%);
+      }
+    }
+
+    /* Three Tabs on the Right */
+    .tabs {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background-color: var(--hover-bg);
+    }
+
+    /* Active Tab State */
+    .tab-btn[aria-selected="true"] {
+      color: var(--text-primary);
+      background-color: var(--hover-bg);
+      font-weight: 600;
+    }
+
+    /* Yellow Styling for About Tab */
+    .tab-btn[data-tab="about"] {
+      background-color: #facc15;
+      color: #111827;
+    }
+
+    .tab-btn[data-tab="about"]:hover {
+      background-color: #eab308;
+      color: #111827;
+    }
+
+    .tab-btn[data-tab="about"][aria-selected="true"] {
+      background-color: #eab308;
+      color: #111827;
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1.5px #ca8a04;
+    }
+
+    /* Blue Styling for Media Tab */
+    .tab-btn[data-tab="media"] {
+      background-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    .tab-btn[data-tab="media"]:hover {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .tab-btn[data-tab="media"][aria-selected="true"] {
+      background-color: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1.5px #1d4ed8;
+    }
+
+    /* Red Styling for Projects Tab */
+    .tab-btn[data-tab="projects"] {
+      background-color: #ef4444;
+      color: #ffffff;
+    }
+
+    .tab-btn[data-tab="projects"]:hover {
+      background-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .tab-btn[data-tab="projects"][aria-selected="true"] {
+      background-color: #dc2626;
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1.5px #b91c1c;
+    }
+
+    /* Black Styling for Contact Tab */
+    .tab-btn[data-tab="contact"] {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    .tab-btn[data-tab="contact"]:hover {
+      background-color: #1f2937;
+      color: #ffffff;
+    }
+
+    .tab-btn[data-tab="contact"][aria-selected="true"] {
+      background-color: #1f2937;
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1.5px #4b5563;
+    }
+
+    /* ==========================================================================
+       4. TAB CONTENT PANELS & HOME TILED BACKGROUND
+       ========================================================================== */
+    .home-tiled-bg {
+      position: fixed;
+      top: 64px;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: #ffffff;
+      /* Alternating checkerboard tiling of TromboneGifWhite.jpg and HarpGifWhite.jpg */
+      background-image:
+        url('TromboneGifWhite.jpg'),
+        url('HarpGifWhite.jpg'),
+        url('HarpGifWhite.jpg'),
+        url('TromboneGifWhite.jpg');
+      background-size: 92px 115px;
+      background-repeat: repeat;
+      background-position:
+        24px 20px,
+        144px 20px,
+        24px 160px,
+        144px 160px;
+      /* Create a 240px x 280px repeating 2x2 checkerboard cell using spaced layers */
+      background-size: 240px 280px;
+    }
+
+    /* Use clean repeating 2x2 tile grid so spacing between icons stays uniform */
+    .home-tiled-bg {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      grid-auto-rows: 150px;
+      align-items: center;
+      justify-items: center;
+      padding: 1rem;
+      overflow: hidden;
+      background-image: none;
+    }
+
+    .home-tiled-bg .tile-icon {
+      width: 84px;
+      height: 112px;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      opacity: 0.9;
+    }
+
+    .home-tiled-bg .tile-icon.trombone {
+      background-image: url('TromboneGifWhite.jpg');
+    }
+
+    .home-tiled-bg .tile-icon.harp {
+      background-image: url('HarpGifWhite.jpg');
+    }
+
+    .home-tiled-bg[hidden] {
+      display: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+    }
+
+    .tab-panel {
+      display: none;
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Crisp semi-transparent card on Home so text reads cleanly over the tiled icons */
+    #panel-home {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 2.25rem 2rem;
+      border-radius: 16px;
+      border: 1px solid rgba(229, 231, 235, 0.9);
+      box-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+    }
+
+    .tab-panel h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
+    .tab-panel p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    /* Responsive 16:9 YouTube Embed Widget */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin-top: 1.5rem;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #000000;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive adjustments for very small screens */
+    @media (max-width: 480px) {
+      .header-inner {
+        height: auto;
+        padding: 1rem 0;
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        padding: 0.45rem 0.7rem;
+        font-size: 0.875rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- ==================== HEADER ==================== -->
   <header>
     <div class="container header-inner">
-      <a href="#home" class="company-name" data-tab-target="home">PedalSlide</a>
+      <!-- Left: Clickable Company Name (navigates to Home tab) -->
+      <a href="#home" class="company-name" data-tab-target="home" aria-label="PedalSlide Home">
+        <span class="marquee-track" aria-hidden="true">
+          <span class="marquee-item">PedalSlide</span>
+          <span class="marquee-item">PedalSlide</span>
+          <span class="marquee-item">PedalSlide</span>
+          <span class="marquee-item">PedalSlide</span>
+          <span class="marquee-item">PedalSlide</span>
+          <span class="marquee-item">PedalSlide</span>
+          <span class="marquee-item">PedalSlide</span>
+          <span class="marquee-item">PedalSlide</span>
+          <span class="marquee-item">PedalSlide</span>
+          <span class="marquee-item">PedalSlide</span>
+          <span class="marquee-item">PedalSlide</span>
+          <span class="marquee-item">PedalSlide</span>
+        </span>
+      </a>
 
+      <!-- Right: Navigation Tabs -->
       <nav class="tabs" role="tablist" aria-label="Main Navigation">
-        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-home" data-tab="home">
-          Home
-        </button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-about" data-tab="about">
           About
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-media" data-tab="media">
+          Media
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-projects" data-tab="projects">
+          Projects
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-contact" data-tab="contact">
           Contact
@@ -34,31 +410,129 @@
     </div>
   </header>
 
-  <!-- Main Content -->
+  <!-- ==================== HOME TILED BACKGROUND ==================== -->
+  <div id="home-tiled-bg" class="home-tiled-bg" aria-hidden="true"></div>
+
+  <!-- ==================== TAB CONTENT ==================== -->
   <main class="container">
+    <!-- Tab 1 Content -->
     <section id="panel-home" class="tab-panel active" role="tabpanel">
-      <h1>Welcome to Company Name</h1>
+      <h1>Welcome to PedalSlide</h1>
       <p>
-        This is a clean, minimal home view. Replace this placeholder text with a brief introduction to what your company does.
+        This is a clean, minimal home view for PedalSlide. Replace this placeholder text with a brief introduction to what you do.
       </p>
     </section>
 
+    <!-- Tab 2 Content -->
     <section id="panel-about" class="tab-panel" role="tabpanel" hidden>
       <h1>About</h1>
       <p>
-        Share a short overview of your company, mission, or background here.
+        Share a short overview of PedalSlide, your mission, or background here.
       </p>
     </section>
 
+    <!-- Tab 3 Content -->
+    <section id="panel-media" class="tab-panel" role="tabpanel" hidden>
+      <h1>Media</h1>
+      <p>
+        Photos, videos, and press highlights for PedalSlide will appear here.
+      </p>
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/Md8hKSuyvv8"
+          title="PedalSlide Featured Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Tab 4 Content -->
+    <section id="panel-projects" class="tab-panel" role="tabpanel" hidden>
+      <h1>Projects</h1>
+      <p>
+        Explore current and past projects built by PedalSlide here.
+      </p>
+    </section>
+
+    <!-- Tab 5 Content -->
     <section id="panel-contact" class="tab-panel" role="tabpanel" hidden>
       <h1>Contact</h1>
       <p>
-        Reach out anytime at <a href="mailto:hello@company.com" class="contact-link">hello@company.com</a>.
+        Reach out anytime at <a href="mailto:hello@pedalslide.com" style="color: inherit; text-decoration: underline;">hello@pedalslide.com</a>.
       </p>
     </section>
   </main>
 
-  <!-- Scripts -->
-  <script src="script.js"></script>
+  <!-- ==================== INTERACTIVE TAB SWITCHING ==================== -->
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      const brandLink = document.querySelector('.company-name');
+      const homeTiledBg = document.getElementById('home-tiled-bg');
+
+      // Populate an alternating checkerboard grid of TromboneGifWhite.jpg and HarpGifWhite.jpg
+      function buildHomeTiles() {
+        if (!homeTiledBg) return;
+        const cellW = 130;
+        const cellH = 150;
+        const cols = Math.max(1, Math.floor((window.innerWidth - 32) / cellW));
+        const rows = Math.max(1, Math.ceil((window.innerHeight - 64) / cellH) + 1);
+        const total = cols * rows;
+
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i < total; i++) {
+          const row = Math.floor(i / cols);
+          const col = i % cols;
+          const tile = document.createElement('div');
+          const isTrombone = (row + col) % 2 === 0;
+          tile.className = `tile-icon ${isTrombone ? 'trombone' : 'harp'}`;
+          fragment.appendChild(tile);
+        }
+        homeTiledBg.innerHTML = '';
+        homeTiledBg.appendChild(fragment);
+      }
+
+      buildHomeTiles();
+      window.addEventListener('resize', buildHomeTiles);
+
+      function activateTab(tabName) {
+        // Update button states
+        tabButtons.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-tab') === tabName;
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        });
+
+        // Show matching content panel
+        tabPanels.forEach((panel) => {
+          const isMatch = panel.id === `panel-${tabName}`;
+          panel.classList.toggle('active', isMatch);
+          panel.hidden = !isMatch;
+        });
+
+        // Show tiled musician background exclusively on the Home view
+        if (homeTiledBg) {
+          homeTiledBg.hidden = tabName !== 'home';
+        }
+      }
+
+      // Attach click listeners to each tab button
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activateTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      // Clicking the company name returns to the first tab
+      if (brandLink) {
+        brandLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          activateTab('home');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
