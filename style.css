@@ -186,6 +186,73 @@ main {
 .repertoire-list em {
   font-style: italic;
 }
+
+/* Optional: Widen the Offerings panel so the 2-column layout fits comfortably */
+#panel-projects {
+  max-width: var(--max-width);
+}
+
+/* Marquee heading (matches the PedalSlide header scroll) */
+.heading-marquee {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+/* Reuses your existing @keyframes scrollLeftToRight */
+.heading-marquee .marquee-track {
+  display: flex;
+  width: max-content;
+  animation: scrollLeftToRight 18s linear infinite;
+}
+
+.heading-marquee .marquee-item {
+  padding-right: 2.5rem;
+  white-space: nowrap;
+}
+
+/* Two-column layout & stretched repertoire list */
+.two-col-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: stretch;
+}
+
+.col-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* Prevents the marquee inside from blowing out the grid column width */
+}
+
+.repertoire-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.repertoire-list li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4ch;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border-color);
+  line-height: 1.4;
+}
 /* ==========================================================================
    5. RESPONSIVE ADJUSTMENTS
    ========================================================================== */
