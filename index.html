@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Name</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <a href="#home" class="company-name" data-tab-target="home">Company Name</a>
+
+      <nav class="tabs" role="tablist" aria-label="Main Navigation">
+        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-home" data-tab="home">
+          Home
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-about" data-tab="about">
+          About
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-contact" data-tab="contact">
+          Contact
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section id="panel-home" class="tab-panel active" role="tabpanel">
+      <h1>Welcome to Company Name</h1>
+      <p>
+        This is a clean, minimal home view. Replace this placeholder text with a brief introduction to what your company does.
+      </p>
+    </section>
+
+    <section id="panel-about" class="tab-panel" role="tabpanel" hidden>
+      <h1>About</h1>
+      <p>
+        Share a short overview of your company, mission, or background here.
+      </p>
+    </section>
+
+    <section id="panel-contact" class="tab-panel" role="tabpanel" hidden>
+      <h1>Contact</h1>
+      <p>
+        Reach out anytime at <a href="mailto:hello@company.com" class="contact-link">hello@company.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
