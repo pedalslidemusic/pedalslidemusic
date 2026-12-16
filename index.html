@@ -413,7 +413,33 @@
   <!-- ==================== HOME TILED BACKGROUND ==================== -->
   <div id="home-tiled-bg" class="home-tiled-bg" aria-hidden="true"></div>
 <!======================Music Widget================================= -->
-
+  <div class="limewire-player">
+  <div class="lw-titlebar">
+    <div class="lw-title-left">
+      <span class="lw-lime-icon"></span>
+      <span>LimeWire Media Player</span>
+    </div>
+    <span>128 kbps</span>
+  </div>
+  <div class="lw-body">
+    <div class="lw-lcd">
+      <div class="lw-track-name">♪ PedalSlide - Test1,2</div>
+      <div class="lw-status-row">
+        <span id="lw-status">Connecting...</span>
+        <span id="lw-time">0:00</span>
+      </div>
+    </div>
+    <div class="lw-controls">
+      <button id="lw-play" class="lw-btn" aria-label="Play">▶</button>
+      <button id="lw-pause" class="lw-btn" aria-label="Pause">⏸</button>
+      <button id="lw-stop" class="lw-btn" aria-label="Stop">■</button>
+      <div class="lw-progress-wrap">
+        <div id="lw-progress" class="lw-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+  <audio id="bg-audio" src="VideoNo3.mp3" autoplay preload="auto"></audio>
+</div>
   
   <!-- ==================== TAB CONTENT ==================== -->
   <main class="container">
