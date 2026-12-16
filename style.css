@@ -130,38 +130,51 @@ main {
   max-width: 820px; /* Gives two columns plenty of room side-by-side */
 }
 
+/* ================================================================ */
+
 .two-col-box {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)); /* Forces 2 equal side-by-side columns */
-  gap: 24px;
-  width: 100%;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 24px;
-  background-color: #fafafa;
-  margin-top: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
 }
 
 .col-item h2 {
-  font-size: 1.0rem;
-  margin-bottom: 8px;
-  text-align: left;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  line-height: 1.2;
 }
 
 .col-item p {
   margin: 0;
-  text-align: justify;
+  line-height: 1.65;
+  max-width: 65ch; /* Keeps line length comfortable to read */
 }
 
-/* Keep this at the VERY BOTTOM of your <style> tag */
-@media (max-width: 600px) {
-  .two-col-box {
-    grid-template-columns: 1fr; /* Only stacks on narrow phones (< 600px) */
-    padding: 18px;
-    gap: 16px;
-  }
+/* Repertoire list */
+.repertoire-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 20%, transparent);
 }
 
+.repertoire-list li {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  line-height: 1.4;
+}
+
+.repertoire-list strong {
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.repertoire-list em {
+  font-style: italic;
+}
 
 /* ==========================================================================
    5. RESPONSIVE ADJUSTMENTS
