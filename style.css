@@ -8,6 +8,22 @@
   --max-width: 960px;
 }
 
+@font-face {
+  font-family: 'DotMatrix';
+  src: url('DOTMATRI.TTF') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DotMatrix';
+  src: url('DOTMBold.TTF') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ==========================================================================
    2. RESET & BASE LAYOUT
    ========================================================================== */
@@ -214,6 +230,15 @@ main {
 .repertoire-list em {
   font-style: italic;
 }
+
+/*========================================================================*/
+
+h1, h2, .company-name, .repertoire-list strong {
+  font-family: 'DotMatrix', monospace;
+  font-weight: 700; /* Uses DOTMBold.TTF */
+}
+
+
 /* ==========================================================================
    5. RESPONSIVE ADJUSTMENTS
    ========================================================================== */
