@@ -32,7 +32,7 @@
       activateTab('home');
     });
   }
-})()
+})
 
 const audio = document.getElementById('bg-audio');
 const lwPlay = document.getElementById('lw-play');
