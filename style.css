@@ -24,6 +24,12 @@
   font-display: swap;
 }
 
+
+h1, h2, .company-name, .repertoire-list strong {
+  font-family: 'DotMatrix', monospace;
+  font-weight: 700; /* Uses DOTMBold.TTF */
+}
+
 /* ==========================================================================
    2. RESET & BASE LAYOUT
    ========================================================================== */
@@ -233,10 +239,6 @@ main {
 
 /*========================================================================*/
 
-h1, h2, .company-name, .repertoire-list strong {
-  font-family: 'DotMatrix', monospace;
-  font-weight: 700; /* Uses DOTMBold.TTF */
-}
 
 
 /* ==========================================================================
