@@ -24,11 +24,21 @@
   font-display: swap;
 }
 
+@font-face {
+    font-family: 'Offbit';
+    src: url('OffBit-Dot.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 
 h1, h2, .company-name, .repertoire-list strong {
   font-family: 'DotMatrix', monospace;
   font-weight: 700; /* Uses DOTMBold.TTF */
 }
+
+p, {
+  font-family: 'Offbit' , monospace;
+  font-weight: 400;
 
 /* ==========================================================================
    2. RESET & BASE LAYOUT
